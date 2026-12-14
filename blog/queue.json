@@ -3,14 +3,6 @@
   "updated": "2026-12-14",
   "awaiting": [
     {
-      "slug": "klient-govorit-dorogo",
-      "path": "articles/klient-govorit-dorogo.md",
-      "title": "Клиент говорит «дорого»: что отвечать и чего не делать",
-      "description": "Почему спор про цену не помогает, что на самом деле слышно за словом «дорого» и как подготовить ответы отдела продаж. Разбор Санчо для бизнеса.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://xn--80a0adj6a.online/blog/preview/af3c4b53b431/klient-govorit-dorogo/"
-    },
-    {
       "slug": "prezentaciya-kotoraya-prodaet",
       "path": "articles/prezentaciya-kotoraya-prodaet.md",
       "title": "Презентация, которая продаёт: как вызвать у клиента «хочу»",
@@ -28,5 +20,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "klient-govorit-dorogo",
+      "title": "Клиент говорит «дорого»: что отвечать и чего не делать",
+      "url": "https://xn--80a0adj6a.online/blog/klient-govorit-dorogo/",
+      "date": "2026-12-14"
+    }
+  ]
 }
