@@ -1,33 +1,24 @@
 {
   "site": "https://xn--80a0adj6a.online",
   "updated": "2026-12-14",
-  "awaiting": [
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "prezentaciya-kotoraya-prodaet",
-      "path": "articles/prezentaciya-kotoraya-prodaet.md",
       "title": "Презентация, которая продаёт: как вызвать у клиента «хочу»",
-      "description": "Чем рассказ о продукте отличается от презентации, после которой клиент хочет купить. Порядок разговора, чек-лист и ошибки, которые гасят интерес.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://xn--80a0adj6a.online/blog/preview/466986794cc4/prezentaciya-kotoraya-prodaet/"
+      "date": "2026-12-21"
     },
     {
       "slug": "shest-shagov-prodazhi-eksperta",
-      "path": "articles/shest-shagov-prodazhi-eksperta.md",
       "title": "Шесть шагов продажи: от приветствия до «куда платить»",
-      "description": "Как эксперту продавать свою услугу: приветствие, история, потребности, презентация, вилка цен и сделка. Что делать на каждом шаге без давления.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://xn--80a0adj6a.online/blog/preview/1c1beb9d03da/shest-shagov-prodazhi-eksperta/"
+      "date": "2026-12-28"
     },
     {
       "slug": "sostoyanie-prodavca-i-vozrazheniya",
-      "path": "articles/sostoyanie-prodavca-i-vozrazheniya.md",
       "title": "Состояние продавца: почему одни и те же слова продают по-разному",
-      "description": "Как состояние и самоценность менеджера влияют на возражения клиентов: признаки, что проверить в отделе продаж и с чего начать руководителю.",
-      "reading_time": "5 мин чтения",
-      "preview_url": "https://xn--80a0adj6a.online/blog/preview/74a3fdb4e33c/sostoyanie-prodavca-i-vozrazheniya/"
+      "date": "2027-01-04"
     }
   ],
-  "scheduled": [],
   "published": [
     {
       "slug": "klient-govorit-dorogo",
