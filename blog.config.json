@@ -1,0 +1,38 @@
+{
+  "siteName": "Санчо",
+  "siteUrl": "https://xn--80a0adj6a.online",
+  "lang": "ru",
+  "repo": "murzzsite/sancho-prodazhi",
+  "ref": "Y2XJKA39WQ",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Статьи о продажах от Санчо, консультанта из Санкт-Петербурга",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Санчо",
+    "jobTitle": "консультант по продажам",
+    "type": "Person"
+  },
+  "ctaTitle": "Где у вас теряется прибыль?",
+  "ctaText": "Оставьте контакты, и Санчо свяжется с вами по поводу разбора.",
+  "ctaButton": "Записаться на разбор",
+  "ctaUrl": "/#contact",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html"
+  ],
+  "indexNowKey": "22c6f708970d60b7f3adf0f9970799e2",
+  "previewSecret": "f2325ee715e4418d",
+  "theme": {
+    "accent": "var(--accent)",
+    "bg": "var(--bg)",
+    "surface": "var(--surface)",
+    "ink": "var(--ink)",
+    "soft": "var(--muted)",
+    "accent-soft": "color-mix(in srgb, var(--accent) 10%, #ffffff)"
+  }
+}
