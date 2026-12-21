@@ -1,13 +1,8 @@
 {
   "site": "https://xn--80a0adj6a.online",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "prezentaciya-kotoraya-prodaet",
-      "title": "Презентация, которая продаёт: как вызвать у клиента «хочу»",
-      "date": "2026-12-21"
-    },
     {
       "slug": "shest-shagov-prodazhi-eksperta",
       "title": "Шесть шагов продажи: от приветствия до «куда платить»",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "prezentaciya-kotoraya-prodaet",
+      "title": "Презентация, которая продаёт: как вызвать у клиента «хочу»",
+      "url": "https://xn--80a0adj6a.online/blog/prezentaciya-kotoraya-prodaet/",
+      "date": "2026-12-21"
+    },
     {
       "slug": "klient-govorit-dorogo",
       "title": "Клиент говорит «дорого»: что отвечать и чего не делать",
