@@ -145,13 +145,4 @@
     } catch (err) { console.error(err); msg.textContent = 'Не отправилось. Напишите в Telegram: @master_prodag_b_to_c'; }
     finally { setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2500); }
   });
-
-  // cookie notice
-  const ck = $('#cookie');
-  if (ck) {
-    let seen = false;
-    try { seen = localStorage.getItem('cookie-ok') === '1'; } catch (e) {}
-    if (!seen) ck.hidden = false;
-    $('#cookieOk').addEventListener('click', () => { ck.hidden = true; try { localStorage.setItem('cookie-ok', '1'); } catch (e) {} });
-  }
 })();
