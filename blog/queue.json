@@ -1,13 +1,8 @@
 {
   "site": "https://xn--80a0adj6a.online",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "shest-shagov-prodazhi-eksperta",
-      "title": "Шесть шагов продажи: от приветствия до «куда платить»",
-      "date": "2026-12-28"
-    },
     {
       "slug": "sostoyanie-prodavca-i-vozrazheniya",
       "title": "Состояние продавца: почему одни и те же слова продают по-разному",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "shest-shagov-prodazhi-eksperta",
+      "title": "Шесть шагов продажи: от приветствия до «куда платить»",
+      "url": "https://xn--80a0adj6a.online/blog/shest-shagov-prodazhi-eksperta/",
+      "date": "2026-12-28"
+    },
     {
       "slug": "prezentaciya-kotoraya-prodaet",
       "title": "Презентация, которая продаёт: как вызвать у клиента «хочу»",
