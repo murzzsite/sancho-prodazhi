@@ -1,5 +1,28 @@
 (() => {
   const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/Y2XJKA39WQ';
+
+  // Add the label of the published link, never raw visitor parameters.
+  function withChecklistSource(lead) {
+    if (typeof URLSearchParams !== 'function') return lead;
+    const params = new URLSearchParams(location.search);
+    const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+    if (one('utm_campaign') !== 'start27') return lead;
+    const labels = new Map([
+      ["max_1/channel", "MAX · Клуб директоров: бизнес, маркетинг и менеджмент"],
+      ["max_2/channel", "MAX · Андрей Галаев · CRM Битрикс24"],
+      ["max_3/channel", "MAX · SalesValue / Коммерческий директор на удалёнке"],
+      ["max_4/channel", "MAX · B2B Маркетинг: от хаоса к системе"],
+      ["max_5/channel", "MAX · Первый про Бизнес"],
+      ["qr/offline", "QR-код"],
+      ["vk/post", "ВКонтакте"],
+      ["partner/referral", "Партнёр"],
+      ["maps/profile", "Карты"],
+      ["message/reply", "Личное сообщение"],
+      ["checklist/referral", "Памятка без метки площадки"]
+    ]);
+    const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+    return channel ? { ...lead, 'Метка источника': channel } : lead;
+  }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -138,7 +161,7 @@
     payload.calc = `выручка ${rev.value} ₽, поворот ${turnWord(+turn.value)}`;
     btn.disabled = true; btn.textContent = 'Отправляем...';
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       msg.textContent = 'Заявка отправлена. Санчо свяжется с вами.'; form.reset();
       try { if (window.ym) ym(114713656, 'reachGoal', 'lead'); } catch (e2) {}
