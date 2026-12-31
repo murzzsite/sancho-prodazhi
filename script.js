@@ -137,6 +137,7 @@
 
   // phone mask
   $$('input[type="tel"]').forEach(input => input.addEventListener('input', e => {
+    if (/^\s*\+(?:$|[0-689])/.test(e.target.value)) return;
     let v = e.target.value.replace(/\D/g, '');
     if (v.startsWith('8')) v = '7' + v.slice(1);
     if (v && !v.startsWith('7')) v = '7' + v;
@@ -153,19 +154,56 @@
   const form = $('#leadForm'), msg = $('#formMsg');
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    {
+      const fields = e.currentTarget.elements;
+      if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      const feedback = document.getElementById('formMsg');
+      const contactField = fields.phone;
+      const value = contactField.value.trim();
+      const digits = value.replace(/\D/g, '');
+      const phone = /^\+?[\d\s().–—-]+$/.test(value) && digits.length >= 8 && digits.length <= 15
+        && (!/^\+7/.test(value) || digits.length === 11);
+      const username = fields.contact.value.trim();
+      const handle = /[\p{L}]/u.test(username) && username.length >= 3 && !/^(?:https?:\/\/)?t\.me\/?$/i.test(username);
+      if (!fields.name.value.trim()) {
+        feedback.textContent = 'Укажите, как к вам обращаться.';
+        fields.name.focus();
+        return;
+      }
+      if (!phone && !handle) {
+        feedback.textContent = 'Укажите полный номер телефона или ник в Telegram.';
+        (value ? contactField : fields.contact).focus();
+        return;
+      }
+    }
     const btn = form.querySelector('button[type="submit"]'), orig = btn.textContent;
     const payload = {}; new FormData(form).forEach((v, k) => { payload[k] = v; });
     if (payload._gotcha) return;
     if (!form.querySelector('#f-consent').checked) { msg.textContent = 'Отметьте согласие на обработку персональных данных.'; return; }
     if (!payload.name || (!payload.phone && !payload.contact)) { msg.textContent = 'Укажите имя и телефон или Telegram.'; return; }
+    if (payload.contact.trim() && payload.phone.replace(/\D/g, '').length < 8) payload.phone = '';
     payload.calc = `выручка ${rev.value} ₽, поворот ${turnWord(+turn.value)}`;
     btn.disabled = true; btn.textContent = 'Отправляем...';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
+      const r = await fetch(LEAD_ENDPOINT, { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       msg.textContent = 'Заявка отправлена. Санчо свяжется с вами.'; form.reset();
       try { if (window.ym) ym(114713656, 'reachGoal', 'lead'); } catch (e2) {}
-    } catch (err) { console.error(err); msg.textContent = 'Не отправилось. Напишите в Telegram: @master_prodag_b_to_c'; }
-    finally { setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2500); }
+    } catch {
+      const feedback = document.getElementById('formMsg');
+      feedback.textContent = 'Не удалось подтвердить отправку. ';
+      const link = document.createElement('a');
+      link.href = 'https://t.me/master_prodag_b_to_c';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Написать в Telegram';
+      link.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
+      feedback.append(link);
+    } finally {
+      clearTimeout(timer);
+      btn.textContent = orig; btn.disabled = false;
+    }
   });
 })();
