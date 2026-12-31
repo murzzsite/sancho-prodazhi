@@ -24,7 +24,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Блог — Санчо","url":"https://xn--80a0adj6a.online/blog/","blogPost":[{"@type":"BlogPosting","headline":"Шесть шагов продажи: от приветствия до «куда платить»","url":"https://xn--80a0adj6a.online/blog/shest-shagov-prodazhi-eksperta/","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"Презентация, которая продаёт: как вызвать у клиента «хочу»","url":"https://xn--80a0adj6a.online/blog/prezentaciya-kotoraya-prodaet/","datePublished":"2026-12-21"},{"@type":"BlogPosting","headline":"Клиент говорит «дорого»: что отвечать и чего не делать","url":"https://xn--80a0adj6a.online/blog/klient-govorit-dorogo/","datePublished":"2026-12-14"}]}</script>
 </head>
 <body class="b-page">
@@ -83,7 +82,39 @@
   <div class="foot__big" aria-hidden="true">Санчо</div>
   <p class="foot__credit">Фото: Антонио Меуччи (1878) и А. Г. Белл (1895) — Wikimedia Commons, общественное достояние и CC0. «Alexandrinsky Theatre» и «Boats on Big Neva river» — Florstein (WikiPhotoSpace), CC BY-SA 4.0, Wikimedia Commons.</p>
 </footer>
-<script src="/script.js" defer></script>
+<script data-blog-nav>
+(() => {
+  const button = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  if (!button || !nav) return;
+  button.setAttribute('aria-controls', nav.id);
+  if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label', 'Меню');
+  const head = document.getElementById('header');
+  const update = () => head?.classList.toggle('scrolled', window.scrollY > 8 || nav.classList.contains('is-open'));
+  window.addEventListener('scroll', update, {passive: true});
+  function show(open) {
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('is-open', open);
+    update();
+  }
+  const opened = () => button.getAttribute('aria-expanded') === 'true';
+  button.addEventListener('click', () => show(!opened()));
+  document.addEventListener('click', e => {
+    if (!opened() || button.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      show(false);
+      button.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => show(false));
+  window.addEventListener('resize', () => { if (opened() && !button.offsetWidth) show(false); });
+  show(false);
+})();
+</script>
 <!-- Yandex.Metrika counter --><script src="/analytics-consent.js" defer data-metrika data-hit></script><!-- /Yandex.Metrika counter -->
 
 </body>
